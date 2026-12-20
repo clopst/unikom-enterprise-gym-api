@@ -1,0 +1,26 @@
+[project]
+name = "unikom-enterprise-api"
+version = "0.1.0"
+description = "REST API for the Debug Body gym database"
+authors = [
+    { name = "Dimas Nurfauzi", email = "dimasantafie@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "email-validator>=2.4.0",
+    "fastapi>=0.162.5",
+    "psycopg-pool>=3.3.4",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.15.0",
+    "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.14.0",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
