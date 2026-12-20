@@ -1,0 +1,16 @@
+# Development only. To run the API, you can also use a local PostgreSQL.
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: debug_body_gym
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./debug_body_gym.sql:/docker-entrypoint-initdb.d/01-debug_body_gym.sql:ro
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
