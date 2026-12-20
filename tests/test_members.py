@@ -97,3 +97,59 @@ def test_unsupported_method_returns_405_envelope(client):
     r = client.patch("/members/1")
     assert r.status_code == 405
     assert r.json() == {"status": "error", "message": "Method Not Allowed", "data": None}
+
+
+BUDI_PUT = {"full_name": "Budi S.", "email": "budi.s@email.com", "join_date": "2026-02-05", "trainer_id": 3}
+
+
+def test_update_member_replaces_record(client):
+    r = client.put("/members/2", json=BUDI_PUT)
+    assert r.status_code == 200
+    assert r.json()["message"] == "Member updated"
+    assert r.json()["data"] == {**BUDI_PUT, "member_id": 2, "phone": None}
+
+
+def test_update_member_can_remove_trainer(client):
+    body = {**ANDI, "trainer_id": None}
+    del body["member_id"]
+    assert client.put("/members/1", json=body).json()["data"]["trainer_id"] is None
+
+
+def test_update_missing_member_returns_404(client):
+    r = client.put("/members/99", json=BUDI_PUT)
+    assert r.status_code == 404
+    assert r.json()["message"] == "Member 99 not found"
+
+
+def test_update_member_without_join_date_returns_422(client):
+    body = {k: v for k, v in BUDI_PUT.items() if k != "join_date"}
+    r = client.put("/members/2", json=body)
+    assert r.status_code == 422
+    assert "join_date" in r.json()["message"]
+
+
+def test_update_member_to_existing_email_returns_409(client):
+    r = client.put("/members/2", json={**BUDI_PUT, "email": "andi.w@email.com"})
+    assert r.status_code == 409
+    assert r.json()["message"] == "Email andi.w@email.com already exists"
+
+
+def test_update_member_with_unknown_trainer_returns_422(client):
+    r = client.put("/members/2", json={**BUDI_PUT, "trainer_id": 99})
+    assert r.status_code == 422
+    assert r.json()["message"] == "Trainer 99 not found"
+
+
+def test_delete_member_returns_204_and_cascades(client, db_conn):
+    r = client.delete("/members/2")
+    assert r.status_code == 204
+    assert r.content == b""
+    assert client.get("/members/2").status_code == 404
+    assert db_conn.execute("SELECT count(*) AS n FROM subscriptions WHERE member_id = 2").fetchone()["n"] == 0
+    assert db_conn.execute("SELECT count(*) AS n FROM attendance WHERE member_id = 2").fetchone()["n"] == 0
+
+
+def test_delete_missing_member_returns_404(client):
+    r = client.delete("/members/99")
+    assert r.status_code == 404
+    assert r.json()["message"] == "Member 99 not found"
