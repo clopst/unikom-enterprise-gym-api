@@ -150,7 +150,7 @@ Error:
 3. Run the collection. The default `baseUrl` is `http://localhost:8000`.
 
 The "Members (CRUD)" folder creates one member, then updates and deletes it. The sample data does not change.
-If the run stops before the delete request, delete the member `postman.test@email.com` before you run it again.
+Each run uses a new email (`postman.<timestamp>@email.com`), so you can run the collection again at any time.
 
 ## Development
 

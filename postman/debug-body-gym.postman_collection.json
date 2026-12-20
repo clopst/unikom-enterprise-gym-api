@@ -58,7 +58,10 @@
                   "pm.test(\"Status code is 201\", function () {",
                   "    pm.response.to.have.status(201);",
                   "});",
-                  "pm.collectionVariables.set(\"memberId\", pm.response.json().data.member_id);"
+                  "// Save the new id only if the create succeeded.",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"memberId\", pm.response.json().data.member_id);",
+                  "}"
                 ]
               }
             }
@@ -82,7 +85,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Test\",\n  \"email\": \"postman.test@email.com\",\n  \"phone\": \"081200001111\",\n  \"trainer_id\": 1\n}",
+              "raw": "{\n  \"full_name\": \"Postman Test\",\n  \"email\": \"postman.{{$timestamp}}@email.com\",\n  \"phone\": \"081200001111\",\n  \"trainer_id\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -156,7 +159,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"full_name\": \"Postman Test Updated\",\n  \"email\": \"postman.test@email.com\",\n  \"phone\": \"081200002222\",\n  \"join_date\": \"2026-12-01\",\n  \"trainer_id\": 2\n}",
+              "raw": "{\n  \"full_name\": \"Postman Test Updated\",\n  \"email\": \"postman.updated.{{$timestamp}}@email.com\",\n  \"phone\": \"081200002222\",\n  \"join_date\": \"2026-12-01\",\n  \"trainer_id\": 2\n}",
               "options": {
                 "raw": {
                   "language": "json"
