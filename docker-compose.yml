@@ -1,4 +1,4 @@
-# Development only. The grader uses a local PostgreSQL.
+# Development only. To run the API, you can also use a local PostgreSQL.
 services:
   db:
     image: postgres:19

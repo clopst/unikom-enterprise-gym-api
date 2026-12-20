@@ -5,7 +5,7 @@ Date: 2026-12-20
 ## Intent
 
 This project is a course assignment. It is a REST API for the gym database in
-`debug_body_gym.sql`. The grader tests the API in Postman. A good result has
+`debug_body_gym.sql`. The tester tests the API in Postman. A good result has
 these properties:
 
 - Each endpoint works from Postman.
@@ -57,7 +57,7 @@ The result fails, even if it works, in these conditions:
 ### URL for goal 3
 
 - A. A query parameter, `GET /members?include=subscriptions`. More standard REST.
-- **B. A separate path, `GET /members-subscriptions`. Picked by the user.** The grader sees goal 3 as a separate API in Postman.
+- **B. A separate path, `GET /members-subscriptions`. Picked by the user.** The tester sees goal 3 as a separate API in Postman.
 
 ## Decided design
 
@@ -172,21 +172,21 @@ the attendance rows of that member. The README must say this.
 
 ### Environment
 
-The grader runs the project directly on their machine. The grader starts the
+The tester runs the project directly on their machine. The tester starts the
 API with `uvicorn`, and PostgreSQL runs locally on the default port 5432.
 
 - The API reads the database URL from a `.env` file. The repo has a `.env.example` file.
 - `.env.example` points to `localhost:5432`, the database `debug_body_gym`, and the user `postgres`.
 - If `.env` does not exist, the API uses the same default values as `.env.example`.
-- The README gives the grader steps to create the database and load `debug_body_gym.sql` with `psql`.
+- The README gives the tester steps to create the database and load `debug_body_gym.sql` with `psql`.
 - For development only, `docker-compose.yml` starts PostgreSQL on host port 5432.
 - At the first start, Docker loads `debug_body_gym.sql` through `/docker-entrypoint-initdb.d`.
-- The API does not need Docker. The grader does not need Docker.
+- The API does not need Docker. The tester does not need Docker.
 
 ### Python tools
 
 - For development, use `uv`. `pyproject.toml` and `uv.lock` hold the dependencies.
-- The grader does not need `uv`. The grader installs the packages from `requirements.txt` with `pip`, then runs `uvicorn`.
+- The tester does not need `uv`. The tester installs the packages from `requirements.txt` with `pip`, then runs `uvicorn`.
 - Make `requirements.txt` with `uv export`. Commit it, and update it each time the dependencies change.
 
 ### Deliverables
@@ -194,7 +194,7 @@ API with `uvicorn`, and PostgreSQL runs locally on the default port 5432.
 - The API source code.
 - `docker-compose.yml` for PostgreSQL, for development only.
 - `pyproject.toml` and `uv.lock` for development.
-- `requirements.txt` for the grader, made with `uv export`.
+- `requirements.txt` for the tester, made with `uv export`.
 - A Postman collection (v2.1) with one request for each endpoint. The `baseUrl` variable is `http://localhost:8000`.
 - A README with the steps to load the database and start the API with `uvicorn`.
 - Automated tests for each endpoint.
@@ -210,7 +210,7 @@ The user did not decide these items. They are Claude's proposals.
 - `price` as a JSON number, not a string.
 - All response messages in English, and paths without an `/api/` prefix. The user did not give a template from the assignment brief.
 - Default connection values when `.env` does not exist.
-- A separate test database, so that the tests do not change the grader's data.
+- A separate test database, so that the tests do not change the tester's data.
 - A connection pool (`psycopg_pool`) and the `dict_row` row factory.
 
 ## Left to the builder

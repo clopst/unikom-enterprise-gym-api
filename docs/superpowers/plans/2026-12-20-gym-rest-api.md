@@ -514,7 +514,7 @@ git commit -m "feat: add members with subscriptions endpoints"
 
 ---
 
-### Task 6: Postman collection, README and grader check
+### Task 6: Postman collection, README and install check
 
 **Files:**
 - Create: `postman/debug-body-gym.postman_collection.json`
@@ -554,14 +554,14 @@ The README contains these sections:
 Run: `uv run python -c "import json; c = json.load(open('postman/debug-body-gym.postman_collection.json')); print(c['info']['schema'])"`
 Expected: `https://schema.getpostman.com/json/collection/v2.1.0/collection.json`
 
-- [ ] **Step 4: Check the grader path without uv**
+- [ ] **Step 4: Check the install path without uv**
 
 In a new directory in the scratchpad, make a virtual environment with the system `python3`. Install from `requirements.txt` with `pip`. Then start the API from the repo against the Docker database.
 
 ```bash
-python3 -m venv "$SCRATCH/grader-venv"
-"$SCRATCH/grader-venv/bin/pip" install -r requirements.txt
-"$SCRATCH/grader-venv/bin/uvicorn" app.main:app --port 8000
+python3 -m venv "$SCRATCH/clean-venv"
+"$SCRATCH/clean-venv/bin/pip" install -r requirements.txt
+"$SCRATCH/clean-venv/bin/uvicorn" app.main:app --port 8000
 ```
 
 In a second shell, run `curl -s localhost:8000/members-subscriptions/2` and `curl -s localhost:8000/membership-plans`.

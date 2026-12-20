@@ -154,7 +154,7 @@ Each run uses a new email (`postman.<timestamp>@email.com`), so you can run the 
 
 ## Development
 
-Development uses [uv](https://docs.astral.sh/uv/) and a PostgreSQL 19 container. The grader does not need them.
+Development uses [uv](https://docs.astral.sh/uv/) and a PostgreSQL 19 container. You do not need them to run the API.
 
 ```bash
 uv sync
