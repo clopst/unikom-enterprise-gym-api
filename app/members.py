@@ -51,7 +51,7 @@ class Member(BaseModel):
     full_name: str
     email: str
     phone: str | None
-    join_date: date
+    join_date: date | None
     trainer_id: int | None
 
 

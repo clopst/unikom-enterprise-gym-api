@@ -42,7 +42,7 @@ class Subscription(BaseModel):
     price: float
     start_date: date
     end_date: date
-    status: str
+    status: str | None
 
 
 class MemberWithSubscriptions(Member):

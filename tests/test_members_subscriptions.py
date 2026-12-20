@@ -39,3 +39,11 @@ def test_get_missing_member_with_subscriptions_returns_404(client):
 
 def test_get_member_with_subscriptions_non_integer_id_returns_422(client):
     assert client.get("/members-subscriptions/abc").status_code == 422
+
+
+def test_member_with_null_subscription_status(client, db_conn):
+    # The schema permits NULL in subscriptions.status.
+    db_conn.execute("UPDATE subscriptions SET status = NULL WHERE subscription_id = 1")
+    r = client.get("/members-subscriptions/1")
+    assert r.status_code == 200
+    assert r.json()["data"]["subscriptions"][0]["status"] is None

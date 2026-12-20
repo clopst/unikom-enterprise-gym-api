@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 
+import psycopg
 from fastapi import FastAPI
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
@@ -16,8 +17,12 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        # Connect once before the pool opens. If the database URL is wrong,
+        # the startup stops at once and shows the real error.
+        with psycopg.connect(url, connect_timeout=5):
+            pass
         pool = ConnectionPool(url, kwargs={"row_factory": dict_row}, open=False)
-        pool.open()
+        pool.open(wait=True, timeout=10)
         app.state.pool = pool
         yield
         pool.close()

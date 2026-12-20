@@ -153,3 +153,16 @@ def test_delete_missing_member_returns_404(client):
     r = client.delete("/members/99")
     assert r.status_code == 404
     assert r.json()["message"] == "Member 99 not found"
+
+
+def test_list_members_with_null_join_date(client, db_conn):
+    # The schema permits NULL in join_date. A row added outside the API can have it.
+    db_conn.execute("INSERT INTO members (full_name, email, join_date) VALUES ('Fajar', 'fajar@email.com', NULL)")
+    r = client.get("/members")
+    assert r.status_code == 200
+    assert r.json()["data"][-1]["join_date"] is None
+
+
+def test_unsupported_method_response_has_allow_header(client):
+    r = client.patch("/members/1")
+    assert set(r.headers["allow"].replace(" ", "").split(",")) == {"GET", "PUT", "DELETE"}
